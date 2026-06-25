@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: #FBFBFA;
+      color: #111111;
+      font-size: 13px;
+    }
+    h2 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #346538;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: #787774;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #787774;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input {
+      padding: 6px 10px;
+      font-size: 12px;
+      border: 1px solid #EAEAEA;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      color: #111111;
+      outline: none;
+    }
+    input:focus {
+      border-color: #111111;
+    }
+    button {
+      background-color: #111111;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+    button:hover {
+      background-color: #333333;
+    }
+    .status-box {
+      margin-top: 16px;
+      padding: 10px;
+      border-radius: 6px;
+      background-color: #FFFFFF;
+      border: 1px solid #EAEAEA;
+      font-size: 11px;
+    }
+    .status-title {
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: 0.05em;
+      color: #787774;
+      margin-bottom: 4px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .status-row:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h2><span class="dot"></span>SaaSLedger Sync</h2>
+  <div class="subtitle">Auto-discovery companion active agent</div>
+  
+  <div class="form-group">
+    <label>Endpoint URL</label>
+    <input type="text" id="apiEndpoint" placeholder="http://localhost:3000/api/discover">
+  </div>
+  
+  <div class="form-group">
+    <label>Integration Key</label>
+    <input type="password" id="apiKey" placeholder="Integration Secret Key">
+  </div>
+
+  <div class="form-group">
+    <label>Identity (Mock Email)</label>
+    <input type="email" id="userEmail" placeholder="user@company.com">
+  </div>
+  
+  <button id="saveBtn">Save Settings</button>
+  
+  <div class="status-box">
+    <div class="status-title">Live Status Log</div>
+    <div class="status-row">
+      <span>Last Detected App:</span>
+      <strong id="lastApp">-</strong>
+    </div>
+    <div class="status-row">
+      <span>Sync Timestamp:</span>
+      <span id="syncTime">-</span>
+    </div>
+    <div class="status-row">
+      <span>Sync State:</span>
+      <span id="syncStatus" style="font-weight: 500;">Idle</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

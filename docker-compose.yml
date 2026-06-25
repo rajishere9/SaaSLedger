@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: saasledger-db
+    environment:
+      POSTGRES_USER: saasledger
+      POSTGRES_PASSWORD: saasledger
+      POSTGRES_DB: saasledger
+    ports:
+      - "5432:5432"
+    volumes:
+      - saasledger-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  saasledger-db-data:
+    driver: local

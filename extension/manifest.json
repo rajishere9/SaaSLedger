@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SaaSLedger Shadow IT Auto-Discovery",
+  "version": "1.0",
+  "description": "Companion extension to automatically detect and log unapproved SaaS usage for SaaSLedger.",
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  }
+}

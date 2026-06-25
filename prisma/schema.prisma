@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model App {
+  id            String         @id @default(uuid())
+  name          String         @unique
+  website       String
+  logoUrl       String?
+  category      String         // e.g. "DevTools", "Design", "Communication", "HR", "Sales"
+  description   String?
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Department {
+  id           String         @id @default(uuid())
+  name         String         @unique // e.g. "Engineering", "Marketing", "Sales", "HR"
+  budgetLimit  Float          // Monthly budget limit
+  managerEmail String
+  subscriptions Subscription[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model Subscription {
+  id              String       @id @default(uuid())
+  appId           String
+  app             App          @relation(fields: [appId], references: [id], onDelete: Cascade)
+  departmentId    String
+  department      Department   @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  billingInterval String       // "MONTHLY" or "ANNUALLY"
+  cost            Float        // cost per interval (e.g. $1000/month or $12000/year)
+  autoRenew       Boolean      @default(true)
+  nextRenewalDate DateTime
+  currency        String       @default("USD")
+  totalSeats      Int          @default(1)
+  seats           Seat[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model Seat {
+  id             String       @id @default(uuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  userEmail      String
+  userName       String
+  role           String       @default("USER") // "USER" or "ADMIN"
+  lastActiveAt   DateTime?
+  usageStatus    String       @default("ACTIVE") // "ACTIVE", "INACTIVE", "WARNING" (e.g. not logged in for 30+ days)
+  createdAt      DateTime     @default(now())
+
+  @@unique([subscriptionId, userEmail])
+}
+
+model DiscoveredApp {
+  id          String   @id @default(uuid())
+  domain      String
+  appName     String
+  userEmail   String
+  visitCount  Int      @default(1)
+  lastSeenAt  DateTime @default(now())
+  status      String   @default("UNTRACKED") // "UNTRACKED", "REVIEWED", "APPROVED" (added to catalog)
+  createdAt   DateTime @default(now())
+
+  @@unique([domain, userEmail])
+}
+
+model SsoLog {
+  id           String   @id @default(uuid())
+  userEmail    String
+  appName      String
+  loginCount   Int
+  lastLoginAt  DateTime
+  source       String   // "GOOGLE", "OKTA", "MANUAL_CSV"
+  createdAt    DateTime @default(now())
+
+  @@unique([userEmail, appName, source])
+}

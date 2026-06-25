@@ -1,0 +1,7 @@
+{
+  "slackWebhookUrl": "https://example.com/slack-webhook-placeholder",
+  "notifyEmail": "test-ops@company.local",
+  "alert30Days": true,
+  "alert7Days": false,
+  "alert1Day": true
+}
