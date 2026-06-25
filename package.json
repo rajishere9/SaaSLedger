@@ -2,6 +2,7 @@
   "name": "adventurous-pasteur",
   "version": "0.1.0",
   "private": true,
+  "description": "SaaSLedger — Open-Source SaaS Spend & License Manager. Track subscriptions, seat utilization, duplicate contracts, and shadow IT in real-time.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
